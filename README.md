@@ -161,6 +161,7 @@ VITE_API_URL=https://ledgeline-api.onrender.com/api/v1
 - `POST /api/v1/transfers`
 - `POST /api/v1/withdrawals`
 - `POST /api/v1/deposits`
+- `GET /api/v1/version` – returns the current API version
 
 All financial writes require an `Idempotency-Key`.
 
@@ -179,7 +180,7 @@ Admin routes include:
 - Account status and closure management
 - Demo-funding settings and reconciliation
 
-All amounts are integer paise strings. Minimum ₹1 (100 paise); maximum ₹100 crore (100,000,000,000 paise). These limits are enforced server-side. UI formatting is INR with Indian grouping.
+All amounts are integer paise strings. Minimum ₹1 (100 paise); maximum ₹10 000 000 000 (100,000,000,000 paise). These limits are enforced server‑side. UI formatting is INR with Indian grouping.
 
 ## Tests
 
@@ -190,7 +191,7 @@ npm test
 
 The included automated tests currently cover amount boundaries and deterministic fingerprint behaviour.
 
-The supplied SRS additionally requires real-PostgreSQL integration, concurrency and failure-injection tests. See `docs/IMPLEMENTATION_STATUS.md` for implementation gaps.
+The supplied SRS additionally requires real‑PostgreSQL integration, concurrency and failure‑injection tests. See `docs/IMPLEMENTATION_STATUS.md` for implementation gaps.
 
 Do not treat this first implementation as production banking software.
 
@@ -202,6 +203,6 @@ Deposits require:
 - `APP_ENV=DEMO` or `TEST`.
 - Database setting `DEMO_FUNDING_ENABLED=true`, managed by an admin in the Funding settings screen.
 
-The production environment is hard-denied regardless of the stored setting.
+The production environment is hard‑denied regardless of the stored setting.
 
 Deposits are simulated ledger entries against `DEMO_CASH_CLEARING`. No real money moves.
